@@ -1,0 +1,84 @@
+#signs{padding-bottom:45px}
+#signs .intro{padding:24px 0 18px}
+#signs button,#signs input,#signs select{font-size:14px}
+#signs input,#signs select{height:37px;border-radius:7px;border:1px solid #d7dce2;color:#17191c;background:white;min-width:0;cursor:text;padding:5px 9px;font:inherit}
+#signs select{cursor:pointer}
+.products,.smodes,.sask,.assetTools,.scaption{display:flex;align-items:center;gap:7px}
+.products,.smodes{overflow-x:auto}
+.products button,.smodes button{background:none;border:0;color:#515962}
+.products button:hover,.smodes button:hover{background:#f3f4f6}
+.products button[aria-pressed=true],.smodes button[aria-pressed=true]{background:#1c2024;color:white}
+.products{border-bottom:1px solid var(--line);padding-bottom:13px}
+.sask{margin:16px 0;gap:9px}
+#signs .sask input{flex:1;height:42px}
+#signs .sask button{height:42px}
+#sinfo{color:#47525b;margin-bottom:10px}
+#sinfo.error{color:#a33210}
+.swork{display:grid;grid-template-columns:minmax(0,1fr) 332px;border:1px solid var(--line);border-radius:14px;overflow:clip;align-items:start}
+.sprops{max-height:695px;overflow:auto;padding:0 22px;height:100%}
+.sprops details,.sprops details:first-child{border:0;border-bottom:1px solid var(--line);padding:17px 0}
+.sprops summary:after{content:'＋';font-weight:400}
+.sprops details[open] summary:after{content:'−'}
+.sfields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin-top:15px}
+.sfields label{font-size:13px;color:#49515b}
+#signs .sfields input,#signs .sfields select{display:block;margin-top:4px;width:100%;font-size:14px;color:#15181b}
+.f-text,.f-sub{grid-column:span 2}
+#signs input[type=color]{padding:2px 5px;cursor:pointer}
+.assetTools{margin:14px 0 8px}
+#signs .assetTools button{padding:0 10px;font-size:13px;height:32px}
+#sasset{font-size:12px;color:#565e68;overflow-wrap:anywhere}
+.sleft{border-right:1px solid var(--line);background:#f4f6f8;min-width:0;position:sticky;top:70px}
+.smodes{background:white;padding:12px 18px;border-bottom:1px solid var(--line)}
+.smodes button{height:34px}
+.sstage{height:491px;position:relative;overflow:auto}
+.darkStage{background:#212832}
+.drawing{position:absolute;inset:8% 7%;display:flex;align-items:center;justify-content:center;touch-action:none}
+.drawing svg{max-width:100%;max-height:100%;width:auto;height:auto;cursor:move;overflow:visible}
+#signs .drawing svg{width:100%;height:100%}
+.smodes:has([data-view="2"][aria-pressed=true])+.sstage .drawing path{stroke-width:1.25px;vector-effect:non-scaling-stroke}
+.sstage canvas{width:100%;height:100%;display:block;cursor:grab}
+.scaption{padding:8px 20px;justify-content:center;color:var(--muted);min-height:54px;font-size:13px}
+.ssummary{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);background:white;padding:18px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.ssummary b{display:block;color:#15181b;font-weight:580;font-size:17px;margin-top:4px}
+.ssummary div:last-child b{color:#b3450a}
+.price{background:white;margin:22px;padding:28px;border-radius:12px}
+.price p{margin:12px 0}
+.price table{width:100%;border-collapse:collapse;margin-bottom:20px}
+.price td,.price th{padding:12px 3px;border-bottom:1px solid var(--line);text-align:right}
+.price td:first-child,.price th:first-child{text-align:left}
+.sfoot{margin:20px 0}
+body.signMode main,body.signMode footer{display:none}
+@media(max-width:1050px){
+ nav{gap:16px;margin-left:20px}
+ .swork{grid-template-columns:minmax(0,1fr) 280px}
+ .sprops{padding:0 14px}
+ .ssummary{grid-template-columns:1fr 1fr}
+ .price{padding:14px;margin:10px}
+ .smodes{padding:10px;gap:1px}
+ .smodes button{padding:0 10px}
+}
+@media(max-width:740px){
+ nav{margin-left:0;gap:0;justify-content:space-between}
+ #signs .intro p{max-width:100%}
+ #signs .actions select{width:112px}
+ .swork{display:block}.sleft{position:static;border:0}
+ .sstage{height:320px}.sprops{max-height:none;overflow:visible}
+ .ssummary{padding:12px 16px}.ssummary b{font-size:15px}
+ .sask{flex-wrap:wrap}
+ #signs .sask input{flex-basis:100%}
+ .sask button{flex:1}
+ .price{font-size:12px}
+ #signs .smodes button{padding:0 6px;flex:auto;font-size:13px}
+ .scaption{padding:6px 10px}
+}
+@media print{
+ body.signMode header,#signs .actions,#signs .sask,#signs .products,#signs .smodes,#signs .sprops,#signs .scaption,#signs canvas,#signs>details,#signs .intro p,#signs #sinfo{display:none!important}
+ #signs .swork,#signs .price,#signs .ssummary{display:block!important;border:none}
+ #signs .drawing{display:flex!important;height:260px;position:static}
+ #signs .sstage{height:auto;overflow:visible}
+ #signs .sleft{position:static;print-color-adjust:exact}
+ #signs .ssummary{display:grid!important;grid-template-columns:repeat(2,1fr)}
+ #signs .price{break-inside:avoid;margin:0;padding:15px}
+}
+
+.products button,.smodes button{transition:none}.products,.smodes{scrollbar-width:thin}#signs .price{overflow-wrap:anywhere}
