@@ -1,5 +1,6 @@
 import {setupEditor} from './editor.js'
 import './style.css'
+import './layers.css'
 import './assistant.css'
 import {Sparkles} from 'lucide'
 import {interpret,snapshot} from './plan.js'
@@ -53,6 +54,15 @@ chapter(0)
 $('#cases').innerHTML=cases.map(([name,desc,out,i])=>`<button><b>${name}</b><span>${desc}</span><span>${out}</span><strong>${models[i].title}${icon('arrow-up-right')}</strong></button>`).join('')
 all('#cases button').forEach((b,i)=>b.onclick=()=>{select(cases[i][3],null,i===4?'svg':'solid');$('#lab').scrollIntoView()})
 async function route(){
+  const studio=location.hash==='#studio'
+  document.body.classList.toggle('studioMode',studio)
+  $('#vectorLab').hidden=!studio
+  if(studio){
+    scrollTo({top:0,behavior:'instant'})
+    const {startStudio}=await import('./layers.js')
+    await startStudio()
+    return
+  }
   const on=location.hash==='#signs'
   document.body.classList.toggle('signMode',on)
   $('#signs').hidden=!on
