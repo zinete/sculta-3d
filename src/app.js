@@ -1,3 +1,4 @@
+import {setupEditor} from './editor.js'
 import './style.css'
 import './assistant.css'
 import {Sparkles} from 'lucide'
@@ -204,24 +205,7 @@ all('[data-format]').forEach(b=>b.onclick=()=>{
     $('#formats').close()
   }catch(e){$('#formats p').textContent='导出失败，请重试或选择其他格式。'}
 })
-$('#code').onclick=()=>{
-  $('#source').textContent=source(model,values,color)
-  $('#about').textContent=model.about
-  $('#copy').textContent='复制代码'
-  $('#codeDialog').showModal()
-  $('#codeDialog pre').scrollTop=0
-}
-$('#copy').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText($('#source').textContent)
-    $('#copy').textContent='已复制'
-  }catch{
-    const r=document.createRange();r.selectNodeContents($('#source'))
-    getSelection().removeAllRanges();getSelection().addRange(r)
-    $('#copy').textContent=document.execCommand('copy')?'已复制':'请手动复制'
-  }
-}
-$('#save').onclick=()=>model.input?download(saveBundle(model,imported.assets,$('#source').textContent),'zip'):download($('#source').textContent,'sculta')
+setupEditor(()=>({code:source(model,values,color),assets:model.input?imported.assets:null,input:model.input,spec:engine?.spec()||''}),formats,saveBundle)
 all('dialog').forEach(d=>{
   d.querySelector('.close').onclick=()=>d.close()
   d.onclick=e=>{if(e.target===d&&!(d.matches(':hover')))d.close()}

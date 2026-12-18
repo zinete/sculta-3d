@@ -1,0 +1,37 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1440,height:900}})
+ p.setDefaultTimeout(8000)
+ p.on('pageerror',e=>console.log(e.message.slice(0,150)))
+ p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))})
+ if(!process.argv.includes('--live'))await p.route('https://www.zinete.com/3d/**',r=>r.fulfill({path:'dist/index.html',contentType:'text/html'}))
+ await p.route('https://api.deepseek.com/**',r=>r.fulfill({json:{choices:[{finish_reason:'stop',message:{content:'units("mm")\nblock=box(20,30,10)'}}]}}))
+ await p.goto('https://www.zinete.com/3d/?editor='+Date.now())
+ await p.waitForSelector('#openImport:enabled')
+ await p.click('#code')
+ async function check(){
+   await p.waitForFunction(()=>document.querySelector('#runScript').textContent==='运行预览')
+   console.log(await p.locator('#runMessage').textContent())
+ }
+ await check()
+ await p.screenshot({path:'checks/editor.jpg'})
+ await p.setInputFiles('#scriptFile','demo/racer.sculta')
+ await p.click('#runScript');await check()
+ assert.match(await p.locator('#runMessage').textContent(),/92 个/)
+ const [file]=await Promise.all([p.waitForEvent('download'),p.click('#exportScript')])
+ assert.equal(await file.failure(),null)
+ await p.fill('#source','bad = box(')
+ await p.click('#runScript');await check()
+ await p.click('#repair')
+ await p.fill('#tempKey','sk-'+'x'.repeat(32));await p.click('#useKey')
+ await p.click('#repair')
+ await p.waitForFunction(()=>document.querySelector('#source').value.includes('block='))
+ await p.click('#runScript');await check()
+ await p.fill('#editRequest','加厚');await p.click('#rewrite')
+ await p.waitForSelector('#rewrite:enabled')
+ await p.click('#backCode')
+ await p.setViewportSize({width:390,height:900})
+ await p.screenshot({path:'checks/editor-phone.jpg'})
+}finally{await b.close()}

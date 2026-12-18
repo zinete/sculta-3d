@@ -7,9 +7,9 @@ import {partColor} from './assembly.js'
 
 function meshGeometry(bytes){
   if(Array.isArray(bytes)){
-    const pieces=bytes.map(({part,bytes})=>{
+    const pieces=bytes.map(({part,bytes,shadeRGB})=>{
       const g=toCreasedNormals(new STLLoader().parse(bytes.slice().buffer),.55)
-      const shade=new T.Color(partColor(part))
+      const shade=shadeRGB?new T.Color().fromArray(shadeRGB):new T.Color(partColor(part)??"#aab6c5")
       const data=new Float32Array(g.attributes.position.count*3)
       for(let i=0;i<data.length;i+=3)shade.toArray(data,i)
       g.setAttribute('color',new T.BufferAttribute(data,3))

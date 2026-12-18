@@ -28,7 +28,7 @@
       <p>用中文描述新设计，或导入已有模型继续修改。</p></div>
     <div class="actions">
       <button id="openImport" disabled><i data-lucide="upload"></i>导入模型</button>
-      <button id="code"><i data-lucide="code-xml"></i>查看代码</button>
+      <button id="code"><i data-lucide="code-xml"></i>代码编辑</button>
       <button id="export" class="primary" disabled><i data-lucide="download"></i>导出模型<i data-lucide="chevron-down"></i></button>
     </div>
   </div>
@@ -144,9 +144,17 @@
   <p id="traceCheck"></p>
   <p>网格封闭只说明几何结构通过相应检查。孔位、装配间隙与实际受力仍需复核。通过后可以导出 STEP、3MF 或 GLB。</p>
 </dialog>
-<dialog id="codeDialog" aria-labelledby="codeTitle"><div class="row"><h2 id="codeTitle">Sculta-Pipe 代码</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
-<p id="about"></p><pre><code id="source"></code></pre>
-<div class="row"><button id="save"><i data-lucide="download"></i>保存 .sculta</button><button class="primary" id="copy">复制代码</button></div></dialog>
+<dialog id="codeDialog" aria-labelledby="codeTitle">
+<div class="row"><h2 id="codeTitle">Sculta-Pipe 编辑器</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+<div class="codeTools"><button id="openScript">导入 .sculta</button><input type="file" id="scriptFile" accept=".sculta" hidden><button id="restoreScript">载入当前模型</button><button id="copy">复制代码</button><button id="save"><i data-lucide="download"></i>保存 .sculta</button><button id="runScript" class="primary">运行预览</button></div>
+<div class="splitCode">
+<div id="textPane"><div id="numbers" aria-hidden="true"></div><textarea id="source" aria-label="Sculta-Pipe 源码" placeholder="粘贴 Sculta-Pipe 代码，按 Ctrl + Enter 运行" spellcheck="false" wrap="off"></textarea></div>
+<div id="codePreview"><canvas id="previewCanvas" tabindex="0" aria-label="拖动旋转，滚轮缩放"></canvas><canvas id="previewAxes" width="160" height="160"></canvas><span id="emptyPreview">运行后在这里预览</span></div>
+</div>
+<div class="codeTools"><span role="status" id="runMessage">Ctrl + Enter 运行 · 仅在浏览器中执行</span><select id="scriptFormat" aria-label="导出格式"></select><button id="exportScript" disabled>导出模型</button></div>
+<div class="codeTools aiTools"><input type="text" maxlength="800" id="editRequest" placeholder="例如：在四角各增加一个直径 5 毫米的通孔" aria-label="修改要求"><button id="rewrite">AI 修改</button><button id="repair">AI 修复</button><button id="backCode" disabled>撤销</button></div>
+<div class="codeTools"><span id="aiNote" role="status">仅在使用 AI 时发送源码、要求和报错给 DeepSeek。AI 返回后请检查代码再运行。</span><button class="plain" id="editorKey">临时 API Key</button></div>
+</dialog>
 <dialog id="formats" aria-labelledby="formatTitle"><div class="row"><h2 id="formatTitle">导出模型</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div><p>按当前参数生成文件，尺寸单位为毫米，GLB 按米存储。</p><div id="formatsList"></div></dialog>
 <script type="module" src="/src/app.js"></script>
 </body></html>

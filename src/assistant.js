@@ -79,15 +79,15 @@ export async function connectAssistant({current,apply}){
   let token='',pending
   const dialog=$('#keyDialog'),box=$('#tempKey'),keyButton=$('#keyButton')
   function changeKey(value){
-    pending?.abort()
+    pending?.abort();document.dispatchEvent(new Event('editor-forget'))
     token=value
     box.value=''
     keyButton.textContent=token?'管理临时 Key':'设置 API Key'
     dialog.close()
     say(token?'已启用临时密钥，刷新或关闭页面即清除。':'使用中文建模前请设置临时 DeepSeek API Key。')
   }
-  if(online){
-    keyButton.hidden=false
+  {
+    keyButton.hidden=!online
     keyButton.onclick=()=>{dialog.showModal();box.focus()}
     dialog.onclose=()=>{box.value=''}
     box.oninput=()=>box.setCustomValidity('')
@@ -98,7 +98,10 @@ export async function connectAssistant({current,apply}){
     }
     $('#forgetKey').onclick=()=>changeKey('')
     window.addEventListener('pagehide',()=>changeKey(''))
-  }else{
+    $('#editorKey').onclick=()=>keyButton.click()
+    document.addEventListener('editor-access',e=>e.detail.connect(token,()=>keyButton.click()))
+  }
+  if(!online){
   if(location.protocol==='file:')return offline()
   try{
     const r=await fetch('/api/status')
@@ -162,5 +165,6 @@ export async function connectAssistant({current,apply}){
     }
   }
 }
+
 
 
