@@ -44,6 +44,7 @@
     </form>
     <div class="feedback">
       <span id="result" role="status"></span>
+      <button id="keyButton" hidden>设置 API Key</button>
       <button id="undo" class="plain" hidden>撤销生成</button>
       <button id="learn" class="plain">生成原理<i data-lucide="arrow-up-right"></i></button>
     </div>
@@ -104,6 +105,13 @@
 </section>
 </main>
 <footer><div class="wrap row"><span>Sculta 0.4.7 · WebAssembly + Three.js</span><a href="#lab">返回演示<i data-lucide="arrow-up"></i></a></div></footer>
+<dialog id="keyDialog" aria-labelledby="keyTitle">
+<div class="row"><h2 id="keyTitle">DeepSeek 临时密钥</h2><button class="plain close" aria-label="关闭">关闭</button></div>
+<p>密钥只保存在当前页面内存，关闭或刷新即清除，不会注销原密钥。请勿在浏览器中保存密码。</p>
+<input type="password" id="tempKey" autocomplete="off" spellcheck="false" aria-label="DeepSeek API Key" placeholder="粘贴你的 DeepSeek API Key">
+<p>点击生成时，浏览器直接向 DeepSeek 发送请求并使用你的额度。网站不接收密钥。校验失败时最多自动重试一次。</p>
+<div class="row"><button id="forgetKey">清除密钥</button><button class="primary" id="useKey">仅本页使用</button></div>
+</dialog>
 <dialog id="importDialog" aria-labelledby="importTitle">
   <div class="row"><h2 id="importTitle">导入模型</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
   <p>支持封闭实体网格。多零件 GLB 可整体调整，单件还可以开孔、挖槽和加凸台。</p>

@@ -74,7 +74,7 @@ export function readMesh(engine,bytes,format,unit=1){
       const name='input.'+format
       session.insertAsset(name,info.piece?info.piece(i):bytes)
       const obs=session.eval('units("mm")\npart = load("'+name+'")',{strict:true})
-      const part=measure(obs.parts)
+      const part=measure(obs.parts,true)
       triangles+=part.tris
       if(triangles>250000)throw Error('三角面超过 25 万，请先简化网格。')
       bounds.push(part)

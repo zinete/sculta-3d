@@ -1,4 +1,4 @@
-[在线演示](https://www.zinete.com/3d) · GitHub Pages 提供静态建模、导入与导出。AI 版首次运行请先安装 Node.js 22，在项目目录依次执行 npm ci、npm run build、npm run key 和 npm start。发布更新时将 dist/index.html 复制到 docs/index.html 后推送 main，再运行 scripts/publish-3d.ps1 同步短地址。
+[在线演示](https://www.zinete.com/3d) · GitHub Pages 支持在当前页面临时输入自己的 DeepSeek Key，浏览器直接请求官方接口，刷新、关闭或手动清除后需要重新输入，不会注销服务商密钥。支持导入含多个封闭实体的 GLB 节点。AI 版首次运行请先安装 Node.js 22，在项目目录依次执行 npm ci、npm run build、npm run key 和 npm start。发布更新时将 dist/index.html 复制到 docs/index.html 后推送 main，再运行 scripts/publish-3d.ps1 同步短地址。
 
 # Sculta 3D 建模实验室
 
@@ -56,3 +56,4 @@
 ## 界面设计记录
 
 采用 Achromatic ledger（种子 1175633389），以浅灰制图面和橙色齿轮显示脚本如何改变实体。首屏回答“改一个参数会怎样”，核心功能区说明“Sculta 如何建模”，应用区说明“模型可交给哪些工具”。没有重抽风格或忽略自动检查项。手机端高饱和色面积来自示例模型，保留原色以便观察齿面。尺寸、面数与求值耗时均来自当前会话，无需替换占位数据。
+

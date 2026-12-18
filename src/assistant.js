@@ -75,20 +75,37 @@ export async function connectAssistant({current,apply}){
     say('当前为离线演示。双击项目里的“启动建模助手.cmd”后即可')
     result.append(link)
   }
-  if(location.hostname.endsWith('.github.io') || location.hostname==='www.zinete.com'){
-    say('在线演示支持调参、导入和导出。中文 AI 建模请在本机运行。')
-    const link=document.createElement('a')
-    link.href='https://github.com/zinete/sculta-3d#readme'
-    link.textContent='安装说明'
-    result.append(link)
-    return
+  const online=location.hostname.endsWith('.github.io')||location.hostname==='www.zinete.com'
+  let token='',pending
+  const dialog=$('#keyDialog'),box=$('#tempKey'),keyButton=$('#keyButton')
+  function changeKey(value){
+    pending?.abort()
+    token=value
+    box.value=''
+    keyButton.textContent=token?'管理临时 Key':'设置 API Key'
+    dialog.close()
+    say(token?'已启用临时密钥，刷新或关闭页面即清除。':'使用中文建模前请设置临时 DeepSeek API Key。')
   }
+  if(online){
+    keyButton.hidden=false
+    keyButton.onclick=()=>{dialog.showModal();box.focus()}
+    dialog.onclose=()=>{box.value=''}
+    box.oninput=()=>box.setCustomValidity('')
+    $('#useKey').onclick=()=>{
+      const key=box.value.trim()
+      if(!/^sk-[A-Za-z0-9_-]{16,}$/.test(key)){box.setCustomValidity('请检查 DeepSeek 密钥格式');box.reportValidity();return}
+      changeKey(key)
+    }
+    $('#forgetKey').onclick=()=>changeKey('')
+    window.addEventListener('pagehide',()=>changeKey(''))
+  }else{
   if(location.protocol==='file:')return offline()
   try{
     const r=await fetch('/api/status')
     if(!r.ok)return offline()
     if(!(await r.json()).configured)return say('请运行 npm run key 配置 DeepSeek 密钥，然后重启本机服务。',true)
   }catch{return offline()}
+  }
   form.hidden=false
   send.disabled=false
   updateMode()
@@ -106,13 +123,25 @@ export async function connectAssistant({current,apply}){
     e.preventDefault()
     const prompt=promptBox.value.trim()
     if(!prompt||send.disabled)return
+    if(online&&!token){keyButton.click();return}
     const before=current(),start=performance.now(),rev=revision,mode=method.value
     send.disabled=true;undo.disabled=true;form.setAttribute('aria-busy','true')
     say('DeepSeek 正在解析尺寸和结构…')
     try{
-      const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,current:before,freeform:mode==='free'}),signal:AbortSignal.timeout(68000)})
-      const data=await r.json()
-      if(!r.ok)throw Error(data.error||'请求失败，请重新提交。')
+      const input={prompt,current:before,freeform:mode==='free'}
+      let data
+      if(online){
+        pending=new AbortController()
+        const stop=pending.signal
+        const {generate}=await import('./generate.js')
+        stop.throwIfAborted()
+        data=await generate(input,token,(url,opts)=>fetch(url,{...opts,signal:AbortSignal.any([stop,opts.signal])}))
+        stop.throwIfAborted()
+      }else{
+        const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal:AbortSignal.timeout(68000)})
+        data=await r.json()
+        if(!r.ok)throw Error(data.error||'请求失败，请重新提交。')
+      }
       if(rev!==revision||mode!==method.value||JSON.stringify(before)!==JSON.stringify(current()))throw Error('等待时模型或模式已改变。为保留你的更改，请重新生成。')
       const {plan,tokens}=data
       const elapsed=((performance.now()-start)/1000).toFixed(1)
@@ -126,9 +155,10 @@ export async function connectAssistant({current,apply}){
       promptBox.placeholder='继续修改，例如“把厚度增加 2 毫米，其他不变”'
       say((data.repairs?'自动修正后已生成':'已生成')+interpret(plan).model.title+' · '+describe(plan))
     }catch(e){
-      say(e.name==='TimeoutError'?'请求超时，请稍后重试。':e instanceof TypeError?'本机服务连接中断，请重新启动。':e.message,true)
+      if(e.name==='AbortError')return
+      say(e.name==='TimeoutError'?'请求超时，请稍后重试。':e instanceof TypeError?(online?'无法连接 DeepSeek，请检查网络。':'本机服务连接中断，请重新启动。'):e.message,true)
     }finally{
-      send.disabled=false;undo.disabled=false;form.removeAttribute('aria-busy')
+      pending=null;send.disabled=false;undo.disabled=false;form.removeAttribute('aria-busy')
     }
   }
 }

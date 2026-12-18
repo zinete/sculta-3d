@@ -1,7 +1,7 @@
 // Count scene parts separately. Per-part closure does not guarantee a collision-free assembly.
-export function measure(parts){
+export function measure(parts,allowMultiple=false){
   const items=Object.values(parts)
-  if(!items.length||items.some(p=>!p.watertight||p.non_manifold_edges||p.components!==1||!(p.volume>0))){
+  if(!items.length||items.some(p=>!p.watertight||p.non_manifold_edges||(!allowMultiple&&p.components!==1)||!(p.volume>0))){
     throw Error('单个零件没有形成一个封闭实体。应相交的物体需重叠，不相连的物体请拆为独立零件。')
   }
   if(parts.part)return parts.part

@@ -37,3 +37,5 @@
   .feedback{gap:0 12px}
   #ask[hidden]+.feedback{align-items:start}
 }
+
+#tempKey{height:44px;padding:8px 12px;border:1px solid #aaa;border-radius:6px;cursor:text}#keyButton{border:1px solid #ccc;padding:0 10px;font-size:13px}

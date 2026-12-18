@@ -86,7 +86,7 @@ function build(reset=false,trial=false){
     const code=source(model,values,color)
     const result=model.input?evaluateMesh(next,model.input,imported.assets,code):next.eval(code,{strict:true})
     const ms=performance.now()-t
-    const part=measure(result.parts)
+    const part=measure(result.parts,!!model.input&&!model.steps.length)
     if(trial&&model.input&&lastGood?.assets===imported.assets&&model.steps.length>lastGood.steps&&
        values.join()===lastGood.transform&&Math.abs(part.volume-lastGood.volume)<1e-7){
       throw Error('操作未改变实体，请检查孔位是否落在材料上。')
