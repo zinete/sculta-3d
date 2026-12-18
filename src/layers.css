@@ -82,3 +82,17 @@ body.studioMode>:is(header,main,footer,#signs){display:none}
 #vlayers{max-height:340px}
 }
 @media(max-width:950px){.vstage{flex:none;height:clamp(235px,40vw,420px)}#artBox{width:min(88vw,calc(175px * var(--ratio)))}#vrefCompare:not([hidden])+#artBox{width:min(46vw,calc(175px * var(--ratio)))}}
+#vectorLab #traceOpen{color:white;background:#bc4c13}
+#traceDialog{width:min(92vw,740px);padding:20px;overflow:auto;max-height:92vh}
+#cropView{width:fit-content;max-width:100%;margin:14px auto;position:relative;overflow:hidden}
+#cropView img{display:block;max-height:55vh;max-width:100%;cursor:crosshair;touch-action:none}
+#cropView div{position:absolute;border:2px solid #ff772f;box-shadow:0 0 0 100vw #0008;pointer-events:none}
+#vover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+#vover.diff{mix-blend-mode:difference;opacity:1}
+#artBox{isolation:isolate}
+.vnode{fill:#ff772f;stroke:white;stroke-width:1;vector-effect:non-scaling-stroke;cursor:crosshair}
+#vlayers details{padding:4px;border:0;margin:0}
+#vlayers summary{cursor:pointer;font-size:12px;color:#606670}
+#vectorLab #vmodes{flex-wrap:wrap;gap:1px}
+#vectorLab #traceDialog .vrow{flex-wrap:wrap}
+#vectorLab #autoTrace{appearance:auto;width:15px;height:15px;vertical-align:middle;accent-color:#bc4c13}

@@ -24,13 +24,13 @@ export function normalize(r){
  if(!r||!kinds.includes(r.kind)||!colorOk(r.color))throw Error('图层类型或色值无效，请重试。')
  const a={kind:r.kind,name:String(r.name||'图层').slice(0,18),color:r.color,accent:colorOk(r.accent)?r.accent:sun,
  x:clamp(r.x,-50,150,50),y:clamp(r.y,-50,150,50),w:clamp(r.w,.1,150,40),h:clamp(r.h,.1,150,30),
- radius:clamp(r.radius,0,45,4),opacity:clamp(r.opacity,0,100,100),hidden:!!r.hidden,locked:!!r.locked}
+ angle:clamp(r.angle,-360,360,0),radius:clamp(r.radius,0,45,4),opacity:clamp(r.opacity,0,100,100),hidden:!!r.hidden,locked:!!r.locked}
  if(a.kind==='text'){
   a.text=String(r.text||'').trim().slice(0,48)
   if(!a.text||[...a.text].some(c=>!font.charToGlyphIndex(c)))throw Error('文字为空或内置字体不含此字形。')
  }
  if(a.kind==='path'){
-  if(typeof r.path!=='string'||r.path.length>5000||!/^M[MLQCZ0-9 ,.+\s-]+Z$/.test(r.path.trim()))throw Error('图形需使用闭合的 M、L、Q、C、Z 路径。')
+  if(typeof r.path!=='string'||r.path.length>300000||!/^M[MLQCZ0-9 ,.+\s-]+Z$/.test(r.path.trim()))throw Error('图形需使用闭合的 M、L、Q、C、Z 路径。')
   a.path=r.path.trim()
   for(const str of a.path.match(/[MLQCZ][^MLQCZ]*/g)){
    const count={M:2,L:2,Q:4,C:6,Z:0}[str[0]],v=str.slice(1).trim()
@@ -82,7 +82,7 @@ export function drawLayer(a,i,W,H){
   if(a.kind==='text')body=path(textPath(a.text,w,h))
   if(a.kind==='box')body=path('M0 0H100V100H0Z',a.color,'transform="'+fit+'"')
   if(a.kind==='circle')body=path('M0 50A50 50 0 1 0 100 50A50 50 0 1 0 0 50Z',a.color,'transform="'+fit+'"')
-  if(a.kind==='path')body=path(a.path,a.color,'transform="'+fit+'"')
+  if(a.kind==='path')body=path(a.path,a.color,'fill-rule="evenodd" transform="'+fit+'"')
   if(a.kind==='mountain'){
    body=path('M33 48 A17 23 0 1 1 67 48 L57 39 50 26 43 39 Z',a.accent)
    for(let j=-8;j<=8;j++){
@@ -93,7 +93,7 @@ export function drawLayer(a,i,W,H){
    body+=path('M0 82 L18 60 26 43 32 52 39 44 50 30 62 48 70 56 77 44 88 69 100 83 83 69 77 51 72 61 85 83 66 61 56 52 51 37 47 51 43 49 34 62 38 52 28 64 26 50 21 67 Z M8 86 L24 72 30 71 40 57 36 71 49 54 45 70 50 65 63 81 51 74 44 80 46 73 29 83 36 72 Z M52 51 L64 61 72 75 63 68 68 80 Z M65 86 L78 81 94 89 78 86 Z')
    body='<g transform="'+fit+'">'+body+'</g>'
   }
-  body='<g transform="translate('+x+' '+y+')">'+body+'</g>'
+  body='<g transform="translate('+x+' '+y+') rotate('+a.angle+')">'+body+'</g>'
  }
  return '<g id="layer-'+i+'" opacity="'+a.opacity/100+'">'+body+'</g>'
 }
