@@ -75,7 +75,7 @@ export async function connectAssistant({current,apply}){
     say('当前为离线演示。双击项目里的“启动建模助手.cmd”后即可')
     result.append(link)
   }
-  if(location.hostname.endsWith('.github.io')){
+  if(location.hostname.endsWith('.github.io') || location.hostname==='www.zinete.com'){
     say('在线演示支持调参、导入和导出。中文 AI 建模请在本机运行。')
     const link=document.createElement('a')
     link.href='https://github.com/zinete/sculta-3d#readme'
@@ -132,4 +132,5 @@ export async function connectAssistant({current,apply}){
     }
   }
 }
+
 
