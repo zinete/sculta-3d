@@ -1,0 +1,37 @@
+#method,#fileUnit{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:white;color:var(--ink);cursor:pointer}
+#method{font-size:13px}
+#method:disabled{opacity:1;cursor:default}
+#importDialog,#drillDialog{width:min(520px,94vw)}
+#dropzone{width:100%;height:138px;display:flex;flex-direction:column;white-space:normal;background:#f7f8fa;border:1px dashed #9ea8b4;gap:8px}
+#dropzone b,#fileInfo{max-width:100%;overflow-wrap:anywhere}
+#dropzone.over,#dropzone:hover{border-color:#32383f;background:#eef1f5}
+#dropzone svg.lucide{width:24px;height:24px}
+#dropzone span,#privacy{font-size:13px;color:var(--muted)}
+#unitRow{margin-top:18px}
+#importNote,#drillNote{font-size:13px;color:#8d3d13;padding-right:8px}
+#fileBar{display:flex;align-items:center;gap:18px;padding:8px 14px;margin:0 0 12px;border-radius:8px;background:#f4f6f8;flex-wrap:wrap;font-size:13px}
+#fileInfo{margin-right:auto}
+#fileBar button{height:30px;color:#242930}
+#fileBar button:hover{text-decoration:underline}
+#drillForm label{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+#drillForm input{appearance:auto;border:1px solid #cad0d8;width:48%;height:38px;padding:6px 10px;border-radius:6px;cursor:text}
+#drillForm .row{margin-top:20px}
+@media(max-width:1000px){
+ .actions{gap:6px}
+ .actions button{padding-inline:9px}
+ .intro p{max-width:36vw}
+}
+@media(max-width:740px){
+ .intro p{max-width:none}
+ .actions button{font-size:13px;gap:5px;padding-inline:4px}
+ #fileBar{gap:4px 14px}
+ #fileInfo{flex-basis:100%}
+ #method{font-size:12px;padding:4px}
+ .composer label{font-size:12px}
+ #examples{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .actions .lucide-chevron-down,#send .lucide{display:none}
+ #send{padding:0 9px}
+ #examples>span{display:none}
+}

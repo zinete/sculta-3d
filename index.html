@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Sculta · 3D 建模实验室</title>
+</head>
+<body>
+<header><div class="wrap head">
+  <a href="#lab" class="brand" aria-label="Sculta 实验室">
+    <svg width="35" height="37" viewBox="0 0 36 38" fill="currentColor" aria-hidden="true">
+      <path d="M18 0 35 9 18 18 1 9Z"/>
+      <path d="M1 12.5 18 21.5 35 12.5V19L18 28 1 19Z"/>
+      <path d="M1 22.5 18 31.5 35 22.5V29L18 38 1 29Z"/>
+    </svg>Sculta
+  </a><span class="version">v0.4.7</span>
+  <nav><a href="#lab" class="current">交互演示</a><a href="#features">核心功能</a><a href="#uses">应用场景</a></nav>
+  <div class="links">
+    <a href="https://github.com/wrong-nebula/sculta/tree/main/docs" target="_blank" rel="noopener" aria-label="项目文档"><i data-lucide="book-open"></i><span>项目文档</span></a>
+    <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .6A11.8 11.8 0 0 0 8.27 23.6c.59.11.8-.26.8-.57v-2.26c-3.28.71-3.97-1.39-3.97-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.81 1.22 1.81 1.22 1.05 1.81 2.77 1.29 3.44.99.11-.77.41-1.3.75-1.61-2.62-.3-5.37-1.31-5.37-5.84 0-1.3.46-2.35 1.22-3.18-.12-.3-.53-1.51.11-3.13 0 0 .99-.32 3.25 1.21a11.3 11.3 0 0 1 5.9 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.23 2.83.11 3.13.76.83 1.22 1.88 1.22 3.18 0 4.54-2.76 5.53-5.39 5.82.42.37.8 1.09.8 2.2v3.31c0 .31.21.68.81.57A11.8 11.8 0 0 0 12 .6Z"/></svg><span>GitHub</span><i data-lucide="arrow-up-right"></i></a>
+  </div>
+</div></header>
+<main class="wrap">
+<section id="lab">
+  <div class="intro">
+    <div><h1>3D 建模实验室</h1>
+      <p>用中文描述新设计，或导入已有模型继续修改。</p></div>
+    <div class="actions">
+      <button id="openImport" disabled><i data-lucide="upload"></i>导入模型</button>
+      <button id="code"><i data-lucide="code-xml"></i>查看代码</button>
+      <button id="export" class="primary" disabled><i data-lucide="download"></i>导出模型<i data-lucide="chevron-down"></i></button>
+    </div>
+  </div>
+  <div class="assistant">
+    <form id="ask" hidden>
+      <div class="composer">
+        <label for="prompt"><i data-lucide="sparkles"></i>DeepSeek</label>
+        <select id="method" aria-label="建模方式"><option value="auto">自动选择</option><option value="free">自由建模</option><option value="mesh" hidden disabled>修改导入件</option></select>
+        <input type="text" id="prompt" maxlength="600" autocomplete="off" required placeholder="试试“把齿数改成 28，减重孔再加两个，换成蓝色”" aria-label="描述要生成或修改的模型">
+        <button id="send" class="primary" disabled>生成模型<i data-lucide="arrow-up"></i></button>
+      </div>
+      <div id="examples"><span>试一试</span><button type="button">调整齿轮</button><button type="button">新建四孔板</button><button type="button">设计花瓶</button><button type="button">迷你四驱车</button></div>
+    </form>
+    <div class="feedback">
+      <span id="result" role="status"></span>
+      <button id="undo" class="plain" hidden>撤销生成</button>
+      <button id="learn" class="plain">生成原理<i data-lucide="arrow-up-right"></i></button>
+    </div>
+  </div>
+  <div id="fileBar" hidden>
+    <span id="fileInfo"></span>
+    <button id="drill" class="plain">添加通孔</button>
+    <button id="original" class="plain">恢复原件</button>
+    <button id="exitImport" class="plain">退出导入</button>
+  </div>
+  <div class="work">
+    <div class="viewport" id="viewport">
+      <div id="drawing"><canvas id="scene" tabindex="0" aria-label="三维模型，拖拽旋转，滚轮缩放，也可使用方向键和加减键"></canvas>
+      <img hidden id="blueprint" alt="当前模型的三视图及尺寸">
+      <div id="notice" role="status">正在加载 Sculta…</div></div>
+      <div class="modes" aria-label="显示方式">
+        <button aria-pressed="true" data-mode="solid"><i data-lucide="box"></i>实体</button>
+        <button aria-pressed="false" data-mode="wire"><i data-lucide="boxes"></i>线框</button>
+        <button aria-pressed="false" data-mode="svg"><i data-lucide="drafting-compass"></i>工程图</button>
+      </div>
+      <button class="expand square" aria-label="全屏查看" title="全屏查看"><i data-lucide="maximize"></i></button>
+      <canvas id="axes" width="160" height="160" aria-hidden="true"></canvas>
+      <div class="tools">
+        <button aria-label="缩小" title="缩小" id="minus"><i data-lucide="minus"></i></button>
+        <button aria-label="放大" title="放大" id="plus"><i data-lucide="plus"></i></button>
+        <button aria-label="重置视角" title="重置视角" id="home"><i data-lucide="scan"></i></button>
+        <button aria-label="自动旋转" aria-pressed="false" title="自动旋转" id="spin"><i data-lucide="rotate-3d"></i></button>
+      </div>
+      <span class="hint"><i data-lucide="mouse"></i>拖拽旋转 · 滚轮缩放</span>
+    </div>
+    <aside>
+      <div class="row"><h2><i data-lucide="sliders-horizontal"></i><span id="partName">模型参数</span></h2><button id="reset" class="plain"><i data-lucide="rotate-ccw"></i>重置</button></div>
+      <div id="inputs"></div>
+      <div id="finish"><div class="row"><span>模型颜色</span><span id="colorText"></span></div><div id="colors"></div></div>
+    </aside>
+    <div class="stats" aria-live="polite">
+      <span id="status">引擎加载中</span><span id="size"></span><span id="faces"></span><span id="time"></span>
+    </div>
+  </div>
+  <div class="example-title"><h2>示例模型</h2></div>
+  <div id="gallery"></div>
+  <p id="modelNote"></p>
+</section>
+<section id="features" class="learn">
+  <h2>核心功能</h2>
+  <p>Sculta 可以在没有桌面界面的环境里运行。DeepSeek 通过网络把需求转为参数或几何操作，本机服务将方案编译成脚本并检查几何结构。浏览器负责建模预览与导出，六个内置示例离线也能操作。</p>
+  <div class="lesson">
+    <div id="chapters"></div>
+    <div id="explain"><h3></h3><p></p><pre><code></code></pre><button class="plain" id="try">在实验室中查看<i data-lucide="arrow-up-right"></i></button></div>
+  </div>
+</section>
+<section id="uses" class="learn">
+  <h2>应用场景</h2>
+  <p>规则明确、尺寸会反复变化的设计，最能发挥脚本建模的优势。选择下面的案例，试试对应的模型。</p>
+  <div id="cases"></div>
+  <details><summary>哪些任务需要配合其他工具？<i data-lucide="chevron-down"></i></summary>
+  <p>自然语言理解需要接入 AI，自动化流程可以通过 CLI 或 MCP 调用 Sculta。人物雕刻、骨骼动画和影视级渲染更适合在 Blender 等创作软件中完成。几何检查能发现网格开口等问题，无法代替公差分析、强度验证或打印试样。</p></details>
+</section>
+</main>
+<footer><div class="wrap row"><span>Sculta 0.4.7 · WebAssembly + Three.js</span><a href="#lab">返回演示<i data-lucide="arrow-up"></i></a></div></footer>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <div class="row"><h2 id="importTitle">导入模型</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <p>支持封闭实体网格。多零件 GLB 可整体调整，单件还可以开孔、挖槽和加凸台。</p>
+  <input id="filePicker" type="file" accept=".glb,.stl,.obj" hidden>
+  <button id="dropzone"><i data-lucide="upload"></i><b id="fileChoice">选择文件或拖到这里</b><span>STL、OBJ、GLB · 最大 20 MB</span></button>
+  <div class="row" id="unitRow"><label for="fileUnit">文件长度单位</label><select id="fileUnit"><option value="1">毫米 mm</option><option value="10">厘米 cm</option><option value="25.4">英寸 in</option><option value="1000">米 m</option></select></div>
+  <p id="privacy">原文件只在浏览器中读取。提交中文修改时会把需求、尺寸、识别的孔位和编辑参数发送给 DeepSeek。导入后材质按色板近似显示，不保留贴图或 CAD 特征树。</p>
+  <div class="row"><span id="importNote" role="status"></span><button id="loadFile" class="primary" disabled>导入并编辑</button></div>
+</dialog>
+<dialog id="drillDialog" aria-labelledby="drillTitle">
+  <div class="row"><h2 id="drillTitle">沿 Z 轴添加通孔</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <p>相对原件中心定位，单位为毫米。孔和原件会一起缩放、旋转。</p>
+  <form id="drillForm">
+    <label>孔心 X<input name="x" type="number" min="-300" max="300" step="0.001" value="0" required></label>
+    <label>孔心 Y<input name="y" type="number" min="-300" max="300" step="0.001" value="0" required></label>
+    <label>直径<input name="diameter" type="number" min="0.2" max="600" step="0.01" value="8" required></label>
+    <div class="row"><span role="status" id="drillNote"></span><button class="primary">确认打孔</button></div>
+  </form>
+</dialog>
+<dialog id="process" aria-labelledby="processTitle"><div class="row"><h2 id="processTitle">从一句话到一个零件</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+  <p id="traceCaption"></p>
+  <h3>中文需求</h3><p id="traceInput"></p>
+  <h3>DeepSeek 解析设计意图</h3>
+  <p>模型读取当前参数和新要求，输出结构化 JSON。已有模板用参数表表达，新形状用基本体和加减操作表达。颜色编号对应页面上从左到右的色板，从 0 开始。</p>
+  <pre id="tracePlan"></pre>
+  <h3>本地程序生成 Sculta-Pipe</h3>
+  <p>程序检查尺寸和操作类型，再按固定语法生成脚本。竖线把操作串在一起，add 合并实体，cut 去除材料，bevel 处理边缘。</p>
+  <pre id="traceCode"></pre>
+  <h3>Sculta 验证，Three.js 展示</h3>
+  <p id="traceCheck"></p>
+  <p>网格封闭只说明几何结构通过相应检查。孔位、装配间隙与实际受力仍需复核。通过后可以导出 STEP、3MF 或 GLB。</p>
+</dialog>
+<dialog id="codeDialog" aria-labelledby="codeTitle"><div class="row"><h2 id="codeTitle">Sculta-Pipe 代码</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div>
+<p id="about"></p><pre><code id="source"></code></pre>
+<div class="row"><button id="save"><i data-lucide="download"></i>保存 .sculta</button><button class="primary" id="copy">复制代码</button></div></dialog>
+<dialog id="formats" aria-labelledby="formatTitle"><div class="row"><h2 id="formatTitle">导出模型</h2><button class="plain close" aria-label="关闭"><i data-lucide="x"></i></button></div><p>按当前参数生成文件，尺寸单位为毫米，GLB 按米存储。</p><div id="formatsList"></div></dialog>
+<script type="module" src="/src/app.js"></script>
+</body></html>

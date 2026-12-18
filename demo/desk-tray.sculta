@@ -1,0 +1,21 @@
+units("mm")
+# Desktop tray with three pen wells. Dimensions in millimetres.
+height = 34
+floor = 4
+hole_diameter = 15
+tray_depth = 14
+
+_pocket = box(94, 60, tray_depth + 2)
+  | bevel(vertical, 12, segs=8)
+  | bevel(bottom_rim, 4, segs=5)
+  | align(z, min, height - tray_depth)
+  | move(-12, 0, 0)
+
+organizer = box(128, 72, height, z0=0)
+  | bevel(vertical, 16, segs=8)
+  | bevel(top_rim, 2, segs=4)
+  | bevel(bottom_rim, 1, segs=3)
+  | cut(_pocket)
+  | cut(cyl(hole_diameter/2, height - floor + 2, segs=64), at=[(49, y, (height + floor)/2 + 1) for y in [-21, 0, 21]])
+  | mat("Lagoon", color=(0.32, 0.81, 0.78), roughness=0.42)
+  | smooth(35)

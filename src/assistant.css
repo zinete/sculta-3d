@@ -1,0 +1,39 @@
+.assistant{margin:0 0 18px}
+.composer{border:1px solid #c8cdd3;border-radius:12px;display:flex;align-items:center;padding:7px 8px 7px 17px;gap:14px}
+.composer:focus-within{border-color:#454b54}
+.composer label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:640}
+.composer label svg{color:var(--orange);width:20px;height:20px}
+#prompt{flex:1;min-width:0;width:auto;cursor:text;background:#fff;height:36px;border:0;border-left:1px solid #dfe2e6;border-radius:0;padding:2px 14px;outline:0;font-size:15px}
+#prompt::placeholder{color:#69717d}
+#send{height:38px}
+#examples,.feedback{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+#examples{float:left;margin-right:18px;gap:12px;min-height:38px}
+#examples button{height:30px;border:0;padding:0 3px;color:#333b44;background:none}
+#examples button:hover,#learn:hover,#undo:hover,#result a{text-decoration:underline;text-underline-offset:3px}
+.feedback{justify-content:flex-end;gap:12px;min-height:38px}
+.feedback button{height:30px;color:#333b44}
+#ask[hidden]+.feedback{justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
+#result{overflow-wrap:anywhere;flex:1;text-align:right}
+#ask[hidden]+.feedback #result{text-align:left}
+#result.error{color:#a83614}
+#process h3{font-size:16px}
+#process pre{max-height:29vh}
+#process p{margin:8px 0 18px}
+@media(min-width:1050px){.intro{padding:22px 0 16px}.assistant{margin-bottom:8px}}
+@media(max-width:1000px){
+  #examples{float:none;margin:0}
+  #result{text-align:left}
+  .feedback{min-height:30px;font-size:12px}
+}
+@media(max-width:740px){
+  .composer{flex-wrap:wrap;gap:3px 8px;padding:5px 8px}
+  .composer label{font-size:13px}
+  #prompt{order:-1;flex:auto;width:100%;border:0;padding:0 3px;font-size:14px}
+  #send{margin-left:auto;font-size:13px;height:36px}
+  .assistant{margin-bottom:10px}
+  #examples{gap:7px;justify-content:space-between}
+  #examples button{padding:0}
+  #result{flex-basis:60%}
+  .feedback{gap:0 12px}
+  #ask[hidden]+.feedback{align-items:start}
+}
