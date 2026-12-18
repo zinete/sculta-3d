@@ -1,3 +1,4 @@
+import {suite} from './suite.js'
 import './signs.css'
 import {zipSync,strToU8} from 'three/addons/libs/fflate.module.js'
 import ot from 'opentype.js'
@@ -27,7 +28,7 @@ function field(k){
 }
 function mount(){
  root.innerHTML=`<div class="intro"><div><h1>广告标识设计</h1><p>编辑版面，同步查看立体效果、加工轮廓和材料报价。</p></div>
- <div class="actions"><a class="vopen" href="#studio">参考图设计与回放</a><button id="sfresh">重置设计</button><select id="sformat" aria-label="文件格式"><option value="svg">设计 SVG</option><option value="cut">加工 SVG</option><option value="parts">拆件 ZIP</option><option value="dims">尺寸图 SVG</option><option value="dxf">加工 DXF</option><option value="glb">模型 GLB</option><option value="step">实体 STEP</option><option value="sculta">源码 .sculta</option><option value="csv">报价 CSV</option><option value="pdf">打印 / PDF</option></select><button class="primary" id="sdownload">导出</button></div></div>
+ <div class="actions"><a class="vopen" href="#suite">品牌全案</a><a class="vopen" href="#studio">参考图设计与回放</a><button id="sfresh">重置设计</button><select id="sformat" aria-label="文件格式"><option value="svg">设计 SVG</option><option value="cut">加工 SVG</option><option value="parts">拆件 ZIP</option><option value="dims">尺寸图 SVG</option><option value="dxf">加工 DXF</option><option value="glb">模型 GLB</option><option value="step">实体 STEP</option><option value="sculta">源码 .sculta</option><option value="csv">报价 CSV</option><option value="pdf">打印 / PDF</option></select><button class="primary" id="sdownload">导出</button></div></div>
  <div class="products">${presets.map((p,i)=>'<button data-product="'+i+'">'+p[0]+'</button>').join('')}</div>
  <form class="sask"><input placeholder="例如：做一块蓝底白字的急诊科导视牌，宽 1500、高 450，箭头向左" maxlength="500" aria-label="标识设计需求" required><button type="button" id="skey">临时 Key</button><button class="primary">AI 设计</button></form>
  <div id="sinfo" role="status"></div>
@@ -240,4 +241,5 @@ export async function startSigns(sculta){
  info('正在载入中文轮廓字体…')
  baseFont=font=ot.parse(await (await fetch(fontUrl)).arrayBuffer())
  reset(0)
+ suite(baseFont,item=>{d={...item.d};font=baseFont;logo=item.icon;sync();refresh();location.hash='#signs';switchTab(0)})
 }

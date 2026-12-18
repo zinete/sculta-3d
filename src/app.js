@@ -54,6 +54,7 @@ chapter(0)
 $('#cases').innerHTML=cases.map(([name,desc,out,i])=>`<button><b>${name}</b><span>${desc}</span><span>${out}</span><strong>${models[i].title}${icon('arrow-up-right')}</strong></button>`).join('')
 all('#cases button').forEach((b,i)=>b.onclick=()=>{select(cases[i][3],null,i===4?'svg':'solid');$('#lab').scrollIntoView()})
 async function route(){
+  const pack=location.hash==='#suite';document.body.classList.toggle('packMode',pack)
   const studio=location.hash==='#studio'
   document.body.classList.toggle('studioMode',studio)
   $('#vectorLab').hidden=!studio
@@ -63,7 +64,7 @@ async function route(){
     await startStudio()
     return
   }
-  const on=location.hash==='#signs'
+  const on=pack||location.hash==='#signs'
   document.body.classList.toggle('signMode',on)
   $('#signs').hidden=!on
   if(on){
